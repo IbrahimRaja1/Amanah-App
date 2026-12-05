@@ -1,0 +1,21 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node / NPM (in case you use it later)
+node_modules/
+npm-debug.log
+package-lock.json
+yarn.lock
+
+# VS Code Settings
+.vscode/
+*.code-workspace
+
+# Local Env files
+.env
+.env.local
+
+# Logs
+*.log

@@ -1,0 +1,891 @@
+/* ===== Header ===== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--blue-dark);
+  color: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+/* Groups the Title and Subtitle together */
+.header-text-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.app-subtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0; /* Removes default paragraph margin */
+  white-space: nowrap;
+}
+/* Header Logo */
+.header-logo-img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px; /* Rounds the corners of your square icon */
+  vertical-align: text-bottom;
+  margin-right: 8px;
+  margin-bottom: 2px;
+}
+
+/* Lock Button */
+.icon-btn {
+  background: rgba(255,255,255,0.15);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-size: 16px;
+  color: var(--white);
+  backdrop-filter: blur(4px);
+  flex-shrink: 0; /* Prevents the button from being squished */
+  margin-left: 12px;
+}
+
+/* Hide subtitle on small mobile screens to save space */
+@media (max-width: 480px) {
+  .app-subtitle {
+    font-size: 11px;
+    display: block;
+  }
+  .app-title {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+}
+
+/* ===== Container ===== */
+.container {
+  padding: 20px;
+}
+
+/* ===== Balance card ===== */
+.balance-card {
+  background: linear-gradient(135deg, var(--blue-primary) 0%, #bef63b 100%);
+  color: var(--white);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  box-shadow: 0 10px 25px -5px rgba(115, 30, 243, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative circle */
+.balance-card::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -20px;
+  width: 150px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.balance-label {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+
+.balance-amount {
+  font-size: 42px;
+  font-weight: 800;
+  margin: 8px 0 20px;
+  letter-spacing: -1px;
+  position: relative;
+  z-index: 1;
+}
+
+.balance-amount.negative {
+  color: #fca5a5;
+}
+
+.balance-opening-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  font-size: 14px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.balance-opening-label { opacity: 0.9; }
+.balance-opening-value { font-weight: 700; margin-right: auto; }
+
+.balance-edit-btn {
+  background: var(--white);
+  color: var(--blue-primary);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.balance-edit-btn:hover {
+  background: var(--blue-pale);
+  transform: translateY(-1px);
+}
+
+.balance-stats {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.stat {
+  flex: 1;
+  background: rgba(255,255,255,0.15);
+  padding: 14px;
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* ===== Tabs ===== */
+.tabs {
+  display: flex;
+  background: var(--white);
+  padding: 6px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+.tab.active {
+  background: var(--blue-primary);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== Transaction list ===== */
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* White Card Styling */
+.tx-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--white);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tx-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--blue-light);
+}
+
+.tx-left {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The Name (Bold & Dark Blue) */
+.tx-name {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--blue-dark);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The Date & Payment Method */
+.tx-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-transform: capitalize;
+}
+
+/* The Amount */
+.tx-amount {
+  font-size: 17px;
+  font-weight: 800;
+  margin-left: 16px;
+  white-space: nowrap;
+}
+
+/* Donation (Money Out) - Red */
+.tx-amount.out { 
+  color: #ef4444; 
+}
+
+/* Funding (Money In) - Green */
+.tx-amount.in { 
+  color: #10b981; 
+}
+
+/* Empty State */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  font-size: 15px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--border-color);
+}
+
+/* ===== Floating Settings Button ===== */
+#settingsBtn {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 680px;
+  z-index: 100;
+  background: var(--white);
+  color: var(--blue-primary);
+  border: 2px solid var(--blue-light);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ===== FAB ===== */
+.fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--blue-primary);
+  color: var(--white);
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.5);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fab:hover {
+  background: var(--blue-hover);
+  transform: scale(1.05);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+.fab-menu {
+  position: fixed;
+  bottom: 105px;
+  right: 30px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  z-index: 50;
+}
+
+.fab-menu.show {
+  display: flex;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fab-menu button {
+  padding: 14px 24px;
+  background: var(--white);
+  color: var(--blue-primary);
+  border-radius: 30px;
+  box-shadow: var(--shadow-lg);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid var(--border-color);
+}
+
+.fab-menu button:hover {
+  background: var(--blue-pale);
+  transform: translateY(-2px);
+}
+/* Tooltip Container */
+.fab-menu button {
+  position: relative; /* Required for the tooltip to position correctly */
+}
+
+/* The Tooltip Bubble */
+.fab-menu button::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: 100%; /* Position to the left of the button */
+  top: 50%;
+  transform: translateY(-50%) translateX(10px); /* Slight slide-in effect */
+  background: var(--blue-dark);
+  color: var(--white);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-md);
+  margin-right: 12px;
+  z-index: 100;
+}
+
+/* The little arrow on the tooltip */
+.fab-menu button::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent transparent var(--blue-dark);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  margin-right: 0px;
+  z-index: 100;
+}
+
+/* Hover States (Desktop) */
+.fab-menu button:hover::after,
+.fab-menu button:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Mobile Support (Tap and Hold / Focus) */
+.fab-menu button:focus::after,
+.fab-menu button:focus::before,
+.fab-menu button:active::after,
+.fab-menu button:active::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+
+/* ===== Modals ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+.modal-backdrop.show {
+  display: flex;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background: var(--white);
+  width: 100%;
+  max-width: 720px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 24px 24px 0 0;
+  animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.modal-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1;
+}
+
+.modal-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue-dark);
+}
+
+.close-x {
+  font-size: 28px;
+  color: var(--text-muted);
+  line-height: 1;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+
+.close-x:hover {
+  background: var(--bg-body);
+  color: var(--blue-primary);
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form-actions .btn {
+  flex: 1;
+}
+
+/* ===== Settings sections ===== */
+.settings-section {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.settings-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.settings-section h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--blue-dark);
+}
+
+.settings-section p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.settings-section .btn {
+  margin-top: 8px;
+}
+
+/* ===== PIN lock screen ===== */
+.pin-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--blue-dark);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 24px;
+}
+
+.pin-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pin-logo {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pin-logo img {
+  width: 70px;       /* Adjust this to make it bigger/smaller */
+  height: 70px;
+  border-radius: 10px; /* Makes the square icon rounded like a real app */
+  box-shadow: 0 4px 12px rgba(251, 249, 249, 0.3);
+}
+
+.pin-content h2 {
+  font-size: 22px;
+  margin-bottom: 32px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.pin-dots {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.pin-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.3);
+  transition: all 0.2s ease;
+}
+
+.pin-dot.filled {
+  background: var(--blue-primary);
+  border-color: var(--blue-primary);
+  transform: scale(1.2);
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  gap: 16px;
+}
+
+.pin-key {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+  font-size: 26px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.pin-key:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.pin-key:active {
+  background: var(--blue-primary);
+  transform: scale(0.95);
+}
+
+.pin-err {
+  margin-top: 24px;
+  min-height: 22px;
+  color: #fca5a5;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Modal help text */
+.opening-help {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--blue-pale);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--blue-primary);
+}
+/* ===== Search Bar ===== */
+.search-container {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search-container input {
+  width: 100%;
+  padding: 14px 14px 14px 40px; /* Left padding makes room for the icon */
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: var(--blue-primary);
+  box-shadow: 0 0 0 3px var(--blue-light);
+}
+
+.search-container input::placeholder {
+  color: var(--text-muted);
+}
+/* ===== Collapsible Search Menu ===== */
+.btn-search-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: var(--white);
+  color: var(--blue-primary);
+  border: 1.5px solid var(--blue-light);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-search-toggle:hover {
+  background: var(--blue-pale);
+}
+
+.btn-search-toggle:active {
+  transform: scale(0.98);
+}
+
+/* Animation for the filter section opening */
+.filter-section {
+  margin-bottom: 16px;
+  animation: slideDown 0.3s ease forwards;
+  transform-origin: top;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: scaleY(0.95) translateY(-10px); }
+  to { opacity: 1; transform: scaleY(1) translateY(0); }
+}
+
+/* Date Input Styles */
+.date-filters {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  margin-top: 10px;
+}
+
+.date-input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.date-input-group label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-left: 4px;
+}
+
+.date-input-group input[type="date"] {
+  padding: 10px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  -webkit-appearance: none; /* For Safari/iOS */
+  appearance: none;         /* Standard property (fixes the warning) */
+  background-color: var(--white); /* Ensures the background stays white on all browsers */
+  cursor: pointer;
+}
+
+.date-input-group input[type="date"]:focus {
+  outline: none;
+  border-color: var(--blue-primary);
+  box-shadow: 0 0 0 3px var(--blue-light);
+}
+
+.btn-clear-filter {
+  background: var(--red-pale);
+  color: var(--red);
+  border: 1.5px solid var(--red);
+  border-radius: var(--radius-md);
+  height: 40px;
+  width: 40px;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-clear-filter:hover {
+  background: var(--red);
+  color: var(--white);
+}
+/* Reduce width of the Search toggle button */
+.btn-search-toggle {
+  display: inline-flex; /* Changed from flex to inline-flex to reduce width */
+  width: auto;          /* Changed from 100% to auto */
+  padding: 10px 20px;   /* Slightly smaller padding */
+  margin: 0 auto 16px;  /* Centers it horizontally */
+  /* ... keep the rest of the existing styles ... */
+}
+
+/* New layout for the Type Filter and Clear button */
+.type-filter-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  margin-top: 10px;
+}
+
+/* Style the select dropdown to match date inputs */
+.date-input-group select {
+  padding: 10px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2364748b%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px top 50%;
+  background-size: 10px auto;
+}
+
+.date-input-group select:focus {
+  outline: none;
+  border-color: var(--blue-primary);
+  box-shadow: 0 0 0 3px var(--blue-light);
+}
+/* ===== PIN Lock Screen Messages ===== */
+
+/* The Warning Notice (Below Logo) */
+.pin-notice {
+  color: #fbbf24; /* Amber/Yellow */
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  max-width: 280px;
+  margin: 0 auto 16px;
+  text-align: center;
+  background: rgba(251, 191, 36, 0.1);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* The Error Message (Below Title) */
+.pin-err {
+  min-height: 20px; /* Keeps space so the layout doesn't jump */
+  color: #fca5a5; /* Red */
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  margin-top: -8px;
+}
+/* ===== Backup Notice Banner ===== */
+.backup-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffbeb; /* Soft yellow */
+  border: 1px solid #fcd34d;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  animation: slideDown 0.3s ease forwards;
+}
+
+.backup-text {
+  font-size: 13px;
+  color: #92400e; /* Dark amber text */
+  line-height: 1.4;
+  max-width: 70%;
+}
+
+.backup-btn {
+  background: #f59e0b;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.backup-btn:active {
+  transform: scale(0.95);
+}

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  
+  <!-- Updated Theme Color to match your dark blue header -->
+  <meta name="theme-color" content="#0f172a">
+  
+  <!-- Updated Title -->
+  <title>Amanah Ledger</title>
+  
+  <!-- Favicons (Make sure these files are in your icons/ folder) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Your CSS Files -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+
+<!-- ============ PIN LOCK SCREEN ============ -->
+<div id="pinScreen" class="pin-screen hidden" data-setup="0">
+  <div class="pin-content">
+    <div class="pin-logo">
+      <img src="icons/icon-192.png" alt="Logo" class="pin-logo-img">
+    </div>
+    
+    <!-- 1. IMPORTANT NOTICE (Shows only on setup) -->
+    <p id="pinNotice" class="pin-notice hidden">
+      ⚠️ Remember this PIN. If you forget it, you cannot recover your data.
+    </p>
+
+    <h2 id="pinTitle">Enter PIN</h2>
+    
+    <!-- 2. WRONG PIN ERROR (Shows only if PIN is wrong) -->
+    <div class="pin-err" id="pinErr"></div>
+
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+    <div class="pin-keypad" id="pinKeypad">
+      <button class="pin-key" data-k="1">1</button>
+      <button class="pin-key" data-k="2">2</button>
+      <button class="pin-key" data-k="3">3</button>
+      <button class="pin-key" data-k="4">4</button>
+      <button class="pin-key" data-k="5">5</button>
+      <button class="pin-key" data-k="6">6</button>
+      <button class="pin-key" data-k="7">7</button>
+      <button class="pin-key" data-k="8">8</button>
+      <button class="pin-key" data-k="9">9</button>
+      <button class="pin-key" data-k="clear">⌫</button>
+      <button class="pin-key" data-k="0">0</button>
+      <button class="pin-key" data-k="ok">✓</button>
+    </div>
+  </div>
+</div>
+<!-- ============ MAIN APP ============ -->
+  <header class="app-header">
+    <div class="header-text-group">
+    <h1 class="app-title">
+  <img src="icons/icon-192.png" alt="Logo" class="header-logo-img">
+  Amanah Ledger
+</h1>
+      <p class="app-subtitle">Track your charitable funds and donations</p>
+    </div>
+    <button class="icon-btn" id="lockBtn" title="Lock">🔒</button>
+  </header>
+
+  <main class="container">
+    <!-- Backup Notice Banner -->
+    <div id="backupNotice" class="backup-banner hidden">
+      <div class="backup-text">
+        <strong>Backup Reminder:</strong> Please back up your data to avoid losing it.
+      </div>
+      <button class="backup-btn" id="goToBackupBtn">Backup Now</button>
+    </div>
+    <!-- Balance card -->
+    <section class="balance-card">
+      <div class="balance-label">Available Charitable Balance</div>
+      <div class="balance-amount" id="balanceAmount">Rs 0</div>
+      
+      <!-- THIS IS THE NEW BLOCK -->
+      <div class="balance-opening-row">
+        <span class="balance-opening-label">Opening balance:</span>
+        <span class="balance-opening-value" id="openingDisplay">Rs 0</span>
+        <button class="balance-edit-btn" id="editOpeningBtn">Edit</button>
+      </div>
+
+      <div class="balance-stats">
+        <div class="stat">
+          <div class="stat-label">Funding</div>
+          <div class="stat-value" id="fundingTotal">Rs 0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Charity Given</div>
+          <div class="stat-value" id="givenTotal">Rs 0</div>
+        </div>
+      </div>
+    </section>
+
+        <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="all">All</button>
+      <button class="tab" data-tab="donation_out">Donation</button>
+      <button class="tab" data-tab="funding_in"> Funding</button>
+    </nav>
+
+        <!-- Search & Date Filter -->
+        <!-- Search Toggle Button -->
+    <button class="btn-search-toggle" id="searchToggleBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      Search & Filter Records
+    </button>
+
+        <!-- Collapsible Filter Section -->
+    <div class="filter-section hidden" id="filterSection">
+      <div class="search-container">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search by name or amount...">
+      </div>
+      
+      <div class="date-filters">
+        <div class="date-input-group">
+          <label>From Date</label>
+          <input type="date" id="startDateFilter">
+        </div>
+        <div class="date-input-group">
+          <label>To Date</label>
+          <input type="date" id="endDateFilter">
+        </div>
+      </div>
+
+      <!-- NEW: Transaction Type Filter -->
+      <div class="type-filter-row">
+        <div class="date-input-group">
+          <label>Payment Method</label>
+          <select id="typeFilter">
+            <option value="all">All Methods</option>
+            <option value="cash">💵 Cash</option>
+            <option value="cheque">📝 Cheque</option>
+            <option value="online_transfer">🌐 Online</option>
+          </select>
+        </div>
+        <button class="btn-clear-filter hidden" id="clearFilterBtn" title="Clear Filters">✕</button>
+      </div>
+    </div>
+
+    <!-- Transaction list -->
+    <section id="txList" class="tx-list"></section>
+
+    <button class="btn btn-secondary full-width" id="settingsBtn">⚙️ Settings & Backup</button>
+  </main>
+
+  <!-- FAB -->
+    <div class="fab-menu" id="fabMenu">
+    <button data-action="donation_out" data-tooltip="Add record of donation you have given">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+        <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"></path>
+        <path d="M12 5.5v13"></path>
+      </svg>
+      Add Donations
+    </button>
+    
+    <button data-action="funding_in" data-tooltip="Add record of fund added to your available balance">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+        <path d="M3 21h18"></path>
+        <path d="M3 10h18"></path>
+        <path d="M5 6l7-3 7 3"></path>
+        <path d="M4 10v11"></path>
+        <path d="M20 10v11"></path>
+        <path d="M8 14v3"></path>
+        <path d="M12 14v3"></path>
+        <path d="M16 14v3"></path>
+        <path d="M12 3v3"></path>
+        <path d="M10.5 4.5h3"></path>
+      </svg>
+      Add Fundings
+    </button>
+  </div>
+  
+  <!-- FAB Button (The main + button) -->
+  <button class="fab" id="fab" aria-label="Add transaction">+</button>
+<!-- ============ ADD/EDIT FORM MODAL ============ -->
+<div class="modal-backdrop" id="formModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="formTitle">Add Transaction</h2>
+      <button class="close-x" id="closeForm" aria-label="Close">×</button>
+    </div>
+    <form id="txForm" class="modal-body">
+      <input type="hidden" id="txId">
+      <input type="hidden" id="txType">
+
+      <div class="field">
+        <label class="field-label required">Name</label>
+        <input type="text" id="name" placeholder="Full name of person/organization">
+      </div>
+
+      <div class="field">
+        <label class="field-label required">Amount</label>
+        <input type="number" id="amount" placeholder="0" min="1" step="0.01" inputmode="decimal">
+      </div>
+
+      <div class="field">
+        <label class="field-label required">Transaction Type</label>
+        <div class="radio-group">
+          <label class="radio-card">
+            <input type="radio" name="txTypeRadio" value="cash">
+            <span>💵 Cash</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="txTypeRadio" value="cheque">
+            <span>📝 Cheque</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="txTypeRadio" value="online_transfer">
+            <span>🌐 Online</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label required">Date</label>
+        <input type="date" id="date">
+      </div>
+
+      <div class="field hidden" id="chequeNoField">
+        <label class="field-label">Cheque No.</label>
+        <input type="text" id="chequeNo" placeholder="Cheque number">
+      </div>
+
+      <div class="field hidden" id="onlineRefField">
+        <label class="field-label">Online Transfer Reference</label>
+        <input type="text" id="onlineRef" placeholder="Transaction ID / reference">
+      </div>
+
+
+      <button type="button" class="optional-toggle" id="optionalToggle">
+        ▼ Optional Details
+      </button>
+
+      <div class="optional-fields hidden" id="optionalFields">
+        <div class="field">
+          <label class="field-label">Contact Number</label>
+          <input type="tel" id="contactNumber" placeholder="Phone number">
+        </div>
+        <div class="field">
+          <label class="field-label">National ID Card No.</label>
+          <input type="text" id="nationalId" placeholder="ID card number">
+        </div>
+        <div class="field">
+          <label class="field-label">Address</label>
+          <textarea id="address" placeholder="Full address" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">Personal Details / Notes</label>
+          <textarea id="personalDetails" placeholder="Any additional info" rows="2"></textarea>
+        </div>
+      </div>
+
+      <div class="error-msg hidden" id="formError"></div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-danger hidden" id="deleteBtn">Delete</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Settings & Backup</h2>
+      <button class="close-x" id="closeSettings" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-section">
+        <h3>📤 Export / Backup</h3>
+        <p>Save a backup of all data to a file.</p>
+        <button class="btn btn-secondary full-width" id="exportBtn">Export JSON Backup</button>
+      </div>
+
+      <div class="settings-section">
+        <h3>📥 Import / Restore</h3>
+        <p>Restore from a backup file. Merges with existing data.</p>
+        <input type="file" id="importInput" accept=".json" class="file-input">
+      </div>
+
+      <div class="settings-section">
+        <h3>📊 Export CSV</h3>
+        <p>Spreadsheet of all transactions.</p>
+        <button class="btn btn-secondary full-width" id="csvBtn">Download CSV</button>
+      </div>
+
+      <div class="settings-section">
+        <h3>🔐 PIN Lock</h3>
+        <p id="pinStatus">PIN is not set.</p>
+        <button class="btn btn-secondary full-width" id="setPinBtn">Set / Change PIN</button>
+        <button class="btn btn-danger full-width hidden" id="removePinBtn">Remove PIN</button>
+      </div>
+
+      <div class="settings-section">
+        <h3>🗑️ Danger Zone</h3>
+        <button class="btn btn-danger full-width" id="clearAllBtn">Delete All Data</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ OPENING BALANCE MODAL ============ -->
+<div class="modal-backdrop" id="openingModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Opening Balance</h2>
+      <button class="close-x" id="closeOpening" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="opening-help">
+        Enter the amount of charity funds you already have in hand
+        <strong>before</strong> using this app. This is added to your
+        balance on top of incoming funding and outgoing donations.
+      </p>
+      <div class="field">
+        <label class="field-label">Opening Amount</label>
+        <input type="number" id="openingInput" placeholder="0" min="0" step="0.01" inputmode="decimal">
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary full-width" id="saveOpeningBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Scripts (order matters) -->
+<script src="https://unpkg.com/dexie@4.0.8/dist/dexie.min.js"></script>
+<script src="js/db.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/pin.js"></script>
+<script src="js/balance.js"></script>
+<script src="js/form.js"></script>
+<script src="js/list.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

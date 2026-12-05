@@ -1,0 +1,198 @@
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--blue-primary);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--blue-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--blue-primary);
+  border: 1.5px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--blue-pale);
+  border-color: var(--blue-primary);
+}
+
+.btn-danger {
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+.icon-btn {
+  background: rgba(255,255,255,0.15);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-size: 16px;
+  color: var(--white);
+  backdrop-filter: blur(4px);
+}
+
+.icon-btn:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* ===== Fields / Form ===== */
+.field {
+  margin-bottom: 18px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.field-label.required::after {
+  content: " *";
+  color: var(--red);
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-body);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--blue-primary);
+  background: var(--white);
+  box-shadow: 0 0 0 4px var(--blue-light);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ===== Radio cards ===== */
+.radio-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.radio-card {
+  flex: 1;
+  min-width: 95px;
+  padding: 14px 10px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--white);
+  transition: all 0.2s ease;
+  color: var(--text-muted);
+}
+
+.radio-card input {
+  display: none;
+}
+
+.radio-card:has(input:checked) {
+  border-color: var(--blue-primary);
+  background: var(--blue-pale);
+  color: var(--blue-primary);
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--blue-primary);
+}
+
+/* ===== Optional toggle ===== */
+.optional-toggle {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0 18px;
+  background: var(--bg-body);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  border: 1.5px dashed var(--border-color);
+}
+
+.optional-toggle:hover {
+  color: var(--blue-primary);
+  border-color: var(--blue-primary);
+  background: var(--blue-pale);
+}
+
+.optional-fields {
+  margin-top: 12px;
+  padding: 16px;
+  background: var(--bg-body);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+/* ===== Error ===== */
+.error-msg {
+  background: var(--red-pale);
+  color: var(--red);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--red);
+}
+
+/* ===== File input ===== */
+.file-input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: var(--white);
+  border: 1.5px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.file-input:hover {
+  border-color: var(--blue-primary);
+}
