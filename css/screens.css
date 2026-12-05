@@ -304,10 +304,10 @@
 /* ===== FAB ===== */
 .fab {
   position: fixed;
-  bottom: 30px;
+  bottom: 75px;
   right: 30px;
-  width: 64px;
-  height: 64px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: var(--blue-primary);
   color: var(--white);
@@ -333,11 +333,11 @@
 
 .fab-menu {
   position: fixed;
-  bottom: 105px;
+  bottom: 145px;
   right: 30px;
   display: none;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   align-items: flex-end;
   z-index: 50;
 }
