@@ -2,7 +2,7 @@ let currentFilter = 'all';
 let searchQuery = '';
 let startDate = '';
 let endDate = '';
-let paymentTypeFilter = 'all'; // NEW
+let paymentTypeFilter = 'all';
 
 async function renderList() {
   let txs = await db.transactions.orderBy('date').reverse().toArray();
@@ -26,7 +26,7 @@ async function renderList() {
   if (startDate) txs = txs.filter(t => t.date >= startDate);
   if (endDate) txs = txs.filter(t => t.date <= endDate);
 
-  // 4. Payment Method Filter (NEW)
+  // 4. Payment Method Filter
   if (paymentTypeFilter !== 'all') {
     txs = txs.filter(t => t.transactionType === paymentTypeFilter);
   }
@@ -41,13 +41,16 @@ async function renderList() {
   list.innerHTML = txs.map(t => {
     const isIn = t.type === 'funding_in';
     const typeLabel = (t.transactionType || '').replace('_', ' ');
-  
+    
+    // NEW: Create the purpose badge if a purpose exists
+    const purposeBadge = t.purpose ? `<div class="tx-purpose">📌 ${escHtml(t.purpose)}</div>` : '';
 
     return `
       <div class="tx-card" data-id="${t.id}">
         <div class="tx-left">
           <div class="tx-name">${escHtml(t.name)}</div>
           <div class="tx-meta">${fmtDate(t.date)} · ${escHtml(typeLabel)}</div>
+          ${purposeBadge} <!-- ADDED HERE -->
         </div>
         <div class="tx-amount ${isIn ? 'in' : 'out'}">
           ${isIn ? '+' : '−'} ${fmtMoney(t.amount)}

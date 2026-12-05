@@ -45,6 +45,9 @@ async function openEdit(id) {
   if (radio) radio.checked = true;
   setProofVisibility();
 
+  // NEW: Load Purpose
+  document.getElementById('purpose').value = tx.purpose || '';
+  
   document.getElementById('chequeNo').value = tx.chequeNo || '';
   document.getElementById('onlineRef').value = tx.onlineRef || '';
   document.getElementById('contactNumber').value = tx.contactNumber || '';
@@ -52,7 +55,8 @@ async function openEdit(id) {
   document.getElementById('address').value = tx.address || '';
   document.getElementById('personalDetails').value = tx.personalDetails || '';
 
-  if (tx.contactNumber || tx.nationalId || tx.address || tx.personalDetails) {
+  // NEW: Check if purpose exists to auto-open the Optional Details section
+  if (tx.purpose || tx.contactNumber || tx.nationalId || tx.address || tx.personalDetails) {
     document.getElementById('optionalFields').classList.remove('hidden');
     document.getElementById('optionalToggle').textContent = '▲ Hide Optional Details';
   }
@@ -90,7 +94,7 @@ function bindForm() {
     const transactionType = document.querySelector('input[name="txTypeRadio"]:checked')?.value;
     const date = document.getElementById('date').value;
 
-        const errors = [];
+    const errors = [];
     if (!name) errors.push('Name is required');
     if (!amount || amount <= 0) errors.push('Valid amount is required');
     if (!transactionType) errors.push('Transaction type is required');
@@ -105,7 +109,7 @@ function bindForm() {
     const existingId = document.getElementById('txId').value;
     const existing = existingId ? await db.transactions.get(existingId) : null;
 
-    // NEW: Prevent Available Balance from going negative
+    // Prevent Available Balance from going negative
     const type = document.getElementById('txType').value;
     
     if (type.includes('donation') || type.includes('charity')) {
@@ -136,6 +140,7 @@ function bindForm() {
       amount,
       transactionType,
       date,
+      purpose: document.getElementById('purpose').value || null, // NEW: Save Purpose
       chequeNo: document.getElementById('chequeNo').value || null,
       onlineRef: document.getElementById('onlineRef').value || null,
       contactNumber: document.getElementById('contactNumber').value || null,
