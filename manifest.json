@@ -1,6 +1,6 @@
 {
-  "name": "Charity Manager",
-  "short_name": "Charity",
+  "name": "AmanahLedger",
+  "short_name": "AmanahLedger",
   "description": "Offline charity management — track donations given and incoming funding ",
   "start_url": "./index.html",
   "scope": "./",
