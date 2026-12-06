@@ -4,9 +4,8 @@ function checkBackupNotice() {
   
   if (!notice) return;
 
-  // If they have transactions but have never backed up
+  // If they have never backed up
   if (!lastBackup) {
-    // Optional: Only show if they have data
     db.transactions.count().then(count => {
       if (count > 0) notice.classList.remove('hidden');
     });
@@ -25,6 +24,7 @@ function checkBackupNotice() {
     notice.classList.add('hidden');
   }
 }
+
 async function refreshAll() {
   await renderBalance();
   await renderOpeningDisplay();
@@ -50,34 +50,24 @@ function bindFAB() {
 }
 
 async function init() {
-  // Request persistent storage so browser doesn't evict data
   if (navigator.storage && navigator.storage.persist) {
     try { await navigator.storage.persist(); } catch {}
   }
 
-  // Bind all UI
-  bindPin();
+  // Bind UI
   bindFAB();
   bindForm();
   bindTabs();
   bindSettings();
- 
 
-  // Decide: show PIN screen or app
-   const hasPin = !!localStorage.getItem('charity_pin');
-  const unlocked = sessionStorage.getItem('charity_unlocked') === '1';
+  // Show the app immediately
+  const appEl = document.getElementById('app');
+  if (appEl) appEl.classList.remove('hidden');
 
-  if (hasPin && !unlocked) {
-    showPinScreen(false);
-  } else if (!hasPin) {
-    showPinScreen(true);
-  } else {
-    hidePinScreen();
-  }
-
-  refreshPinUI();
   await refreshAll();
-   checkBackupNotice()
+  
+  // Check backup notice on load
+  checkBackupNotice(); 
 }
 
 // Register service worker (offline support)

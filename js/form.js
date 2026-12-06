@@ -3,8 +3,17 @@ const txForm = document.getElementById('txForm');
 
 function setProofVisibility() {
   const val = document.querySelector('input[name="txTypeRadio"]:checked')?.value;
-  document.getElementById('chequeNoField').classList.toggle('hidden', val !== 'cheque');
-  document.getElementById('onlineRefField').classList.toggle('hidden', val !== 'online_transfer');
+  
+  const chequeField = document.getElementById('chequeNoField');
+  const onlineField = document.getElementById('onlineRefField');
+  
+  if (chequeField) {
+    chequeField.classList.toggle('hidden', val !== 'cheque');
+  }
+  
+  if (onlineField) {
+    onlineField.classList.toggle('hidden', val !== 'online_transfer');
+  }
 }
 
 function resetForm() {
@@ -45,9 +54,7 @@ async function openEdit(id) {
   if (radio) radio.checked = true;
   setProofVisibility();
 
-  // NEW: Load Purpose
   document.getElementById('purpose').value = tx.purpose || '';
-  
   document.getElementById('chequeNo').value = tx.chequeNo || '';
   document.getElementById('onlineRef').value = tx.onlineRef || '';
   document.getElementById('contactNumber').value = tx.contactNumber || '';
@@ -55,7 +62,6 @@ async function openEdit(id) {
   document.getElementById('address').value = tx.address || '';
   document.getElementById('personalDetails').value = tx.personalDetails || '';
 
-  // NEW: Check if purpose exists to auto-open the Optional Details section
   if (tx.purpose || tx.contactNumber || tx.nationalId || tx.address || tx.personalDetails) {
     document.getElementById('optionalFields').classList.remove('hidden');
     document.getElementById('optionalToggle').textContent = '▲ Hide Optional Details';
@@ -83,6 +89,14 @@ function bindForm() {
     if (e.target === formModal) formModal.classList.remove('show');
   });
 
+  // Restrict cheque input to numbers only
+  const chequeInput = document.getElementById('chequeNo');
+  if (chequeInput) {
+    chequeInput.addEventListener('input', function (e) {
+      this.value = this.value.replace(/[^0-9]/g, '').slice(0, 3);
+    });
+  }
+
   // Save
   txForm.addEventListener('submit', async e => {
     e.preventDefault();
@@ -100,6 +114,14 @@ function bindForm() {
     if (!transactionType) errors.push('Transaction type is required');
     if (!date) errors.push('Date is required');
 
+    // UPDATED: Cheque Number is now optional, but if filled, must be 3 digits
+    if (transactionType === 'cheque') {
+      const chequeVal = document.getElementById('chequeNo').value.trim();
+      if (chequeVal !== '' && !/^\d{3}$/.test(chequeVal)) {
+        errors.push('Cheque number must be exactly 3 digits (or leave it blank)');
+      }
+    }
+
     if (errors.length) {
       errEl.textContent = errors.join(' · ');
       errEl.classList.remove('hidden');
@@ -111,14 +133,14 @@ function bindForm() {
 
     // Prevent Available Balance from going negative
     const type = document.getElementById('txType').value;
-    
+
     if (type.includes('donation') || type.includes('charity')) {
       const all = await db.transactions.toArray();
-      
+
       const funding = all.filter(t => t.type.includes('funding')).reduce((s, t) => s + Number(t.amount || 0), 0);
       const given = all.filter(t => t.type.includes('donation') || t.type.includes('charity')).reduce((s, t) => s + Number(t.amount || 0), 0);
       const opening = Number(await getSetting('opening_balance', 0)) || 0;
-      
+
       let currentBalance = opening + funding - given;
 
       // If editing an existing donation, we must refund the old amount to the balance first before checking
@@ -140,7 +162,7 @@ function bindForm() {
       amount,
       transactionType,
       date,
-      purpose: document.getElementById('purpose').value || null, // NEW: Save Purpose
+      purpose: document.getElementById('purpose').value || null,
       chequeNo: document.getElementById('chequeNo').value || null,
       onlineRef: document.getElementById('onlineRef').value || null,
       contactNumber: document.getElementById('contactNumber').value || null,

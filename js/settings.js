@@ -2,7 +2,6 @@ const settingsModal = document.getElementById('settingsModal');
 
 function bindSettings() {
   document.getElementById('settingsBtn').addEventListener('click', () => {
-    refreshPinUI();
     settingsModal.classList.add('show');
   });
 

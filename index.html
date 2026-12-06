@@ -30,45 +30,6 @@
 </head>
 <body>
 
-<!-- ============ PIN LOCK SCREEN ============ -->
-<div id="pinScreen" class="pin-screen hidden" data-setup="0">
-  <div class="pin-content">
-    <div class="pin-logo">
-      <img src="icons/icon-192.png" alt="Logo" class="pin-logo-img">
-    </div>
-    
-    <!-- 1. IMPORTANT NOTICE (Shows only on setup) -->
-    <p id="pinNotice" class="pin-notice hidden">
-      ⚠️ Remember this PIN. If you forget it, you cannot recover your data.
-    </p>
-
-    <h2 id="pinTitle">Enter PIN</h2>
-    
-    <!-- 2. WRONG PIN ERROR (Shows only if PIN is wrong) -->
-    <div class="pin-err" id="pinErr"></div>
-
-    <div class="pin-dots" id="pinDots">
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-    </div>
-    <div class="pin-keypad" id="pinKeypad">
-      <button class="pin-key" data-k="1">1</button>
-      <button class="pin-key" data-k="2">2</button>
-      <button class="pin-key" data-k="3">3</button>
-      <button class="pin-key" data-k="4">4</button>
-      <button class="pin-key" data-k="5">5</button>
-      <button class="pin-key" data-k="6">6</button>
-      <button class="pin-key" data-k="7">7</button>
-      <button class="pin-key" data-k="8">8</button>
-      <button class="pin-key" data-k="9">9</button>
-      <button class="pin-key" data-k="clear">⌫</button>
-      <button class="pin-key" data-k="0">0</button>
-      <button class="pin-key" data-k="ok">✓</button>
-    </div>
-  </div>
-</div>
 <!-- ============ MAIN APP ============ -->
   <header class="app-header">
     <div class="header-text-group">
@@ -78,7 +39,6 @@
 </h1>
       <p class="app-subtitle">Track your charitable funds and donations</p>
     </div>
-    <button class="icon-btn" id="lockBtn" title="Lock">🔒</button>
   </header>
 
   <main class="container">
@@ -247,7 +207,7 @@
 
       <div class="field hidden" id="chequeNoField">
         <label class="field-label">Cheque No.</label>
-        <input type="text" id="chequeNo" placeholder="Cheque number">
+        <input type="text" id="chequeNo" placeholder="Enter last 3 digits of cheque no" maxlength="3" inputmode="numeric" pattern="\d*">
       </div>
 
       <div class="field hidden" id="onlineRefField">
@@ -324,13 +284,6 @@
       </div>
 
       <div class="settings-section">
-        <h3>🔐 PIN Lock</h3>
-        <p id="pinStatus">PIN is not set.</p>
-        <button class="btn btn-secondary full-width" id="setPinBtn">Set / Change PIN</button>
-        <button class="btn btn-danger full-width hidden" id="removePinBtn">Remove PIN</button>
-      </div>
-
-      <div class="settings-section">
         <h3>🗑️ Danger Zone</h3>
         <button class="btn btn-danger full-width" id="clearAllBtn">Delete All Data</button>
       </div>
@@ -365,7 +318,6 @@
 <script src="https://unpkg.com/dexie@4.0.8/dist/dexie.min.js"></script>
 <script src="js/db.js"></script>
 <script src="js/utils.js"></script>
-<script src="js/pin.js"></script>
 <script src="js/balance.js"></script>
 <script src="js/form.js"></script>
 <script src="js/list.js"></script>
